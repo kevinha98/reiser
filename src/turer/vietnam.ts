@@ -43,7 +43,7 @@ const DESTINASJONER_VN: Destinasjon[] = [
     hotell: 'Ikke booket ennå',
     farge: 'ocean',
     emoji: '🌃',
-    beskrivelse: 'Overnatting nær Pudong før hjemflyet kl. 11:10',
+    beskrivelse: 'Overnatting NØDVENDIG: hjemflyet går kl. 11:10 og ingen fly fra Vietnam rekker det samme morgen. Bo nær Pudong flyplass.',
   },
 ]
 
@@ -85,12 +85,12 @@ const HUSKELISTE_VN: HuskelisteElement[] = [
   { id: 'vn-fly-oslo', tekst: 'Fly OSL → AMS → PEK og PVG → AMS → OSL bestilt (KLM)', kategori: 'Transport' },
   { id: 'vn-fly-pek-sgn', tekst: 'BESTILL fly Beijing → Ho Chi Minh City (31. jan) — egen billett', kategori: 'Transport' },
   { id: 'vn-fly-vn-pvg', tekst: 'BESTILL fly Vietnam → Shanghai (12. feb) — egen billett', kategori: 'Transport' },
-  { id: 'vn-bagasje', tekst: 'Separate billetter: bagasjen er sjekket inn kun til Beijing — hent den og sjekk inn på nytt, og legg inn god tid til byttet', kategori: 'Transport' },
+  { id: 'vn-bagasje', tekst: 'Beijing 31. jan (landing 09:55) krever IKKE overnatting, men billettene er separate: du må innom passkontroll, hente bagasjen og sjekke inn på nytt. Velg fly til Ho Chi Minh City som går tidligst ca. 13:30, helst ettermiddag. Forsinkes KL 897, er det ikke beskyttet', kategori: 'Transport' },
   { id: 'vn-grab', tekst: 'Last ned Grab (taxi/mat) før avreise', kategori: 'Transport' },
 
   // Overnatting
   { id: 'vn-hotell', tekst: 'Book hotell i Vietnam (rute og datoer er ikke bestemt)', kategori: 'Overnatting' },
-  { id: 'vn-hotell-pvg', tekst: 'Book hotell i Shanghai natten 12. feb (hjemfly kl. 11:10)', kategori: 'Overnatting' },
+  { id: 'vn-hotell-pvg', tekst: 'Book hotell nær Pudong flyplass natten 12. feb (hjemfly kl. 11:10, innsjekk ca. 08:00). Ta flyet fra Vietnam som lander senest ca. 20:00', kategori: 'Overnatting' },
   { id: 'vn-tet', tekst: 'Tet (vietnamesisk nyttår) faller 6. feb 2027 — høysesong: bestill tidlig, og regn med at mange butikker og restauranter er stengt', kategori: 'Overnatting' },
 
   // Dokumenter
@@ -136,7 +136,7 @@ const STOPP_VN: RuteStop[] = [
         avgang: 'MANGLER: fly PEK → SGN (separat billett)',
       },
     ],
-    beskrivelse: 'Landing etter 11 timer fra Amsterdam — videre til Vietnam på egen billett',
+    beskrivelse: 'Transitt uten overnatting: landing 09:55, videre til Vietnam på egen billett, helst fly etter ca. 13:30',
   },
   {
     id: 'sgn',
@@ -203,8 +203,8 @@ const HJEMREISE_VN: FlygLeg[] = [
 ]
 
 const MANGLER_VN: MangleLeg[] = [
-  { fra: 'PEK', til: 'SGN', dato: '31. jan', merknad: 'Egen billett — bagasjen må hentes og sjekkes inn på nytt' },
-  { fra: 'Vietnam', til: 'PVG', dato: '12. feb', merknad: 'Egen billett — lande senest kvelden før KL 896 (11:10)' },
+  { fra: 'PEK', til: 'SGN', dato: '31. jan', merknad: 'Egen billett, ingen overnatting nødvendig. Passkontroll + bagasje inn/ut: velg avgang etter ca. 13:30' },
+  { fra: 'Vietnam', til: 'PVG', dato: '12. feb', merknad: 'Egen billett. Overnatting i Shanghai er nødvendig: lande senest ca. 20:00 kvelden før KL 896 (11:10)' },
 ]
 
 // ─── Reiseplan ───────────────────────────────────────────────────────────────
@@ -224,7 +224,7 @@ const TIDSLINJE_VN: ReiseEvent[] = [
     isoDato: '2027-01-31',
     dagNr: 2,
     tittel: 'Ankomst Beijing',
-    undertittel: 'Landing kl. 09:55 · MANGLER: fly videre til Ho Chi Minh City (egen billett)',
+    undertittel: 'Landing kl. 09:55 · Ingen overnatting nødvendig · MANGLER: fly videre til Ho Chi Minh City, velg avgang etter ca. 13:30 (egen billett)',
     type: 'fly',
     farge: 'violet',
   },

@@ -1,4 +1,4 @@
-﻿import { useState } from "react"
+﻿import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Map, Armchair, Wallet, ListChecks } from "lucide-react"
 import { Header } from "./components/Header"
@@ -32,6 +32,9 @@ function AppInnhold() {
   const [valgtTab, setTab] = useState<TabId>(() => (fase === "etter" ? "budsjett" : "forside"))
   // Fanen som ikke finnes på den valgte turen (f.eks. Lounger på Vietnam) → forsiden
   const tab: TabId = tur.faner.includes(valgtTab) ? valgtTab : "forside"
+  useEffect(() => {
+    document.title = `${tur.tittel} — Reiseplan`
+  }, [tur])
   const synligeFaner = TABS.filter((t) => tur.faner.includes(t.id))
 
   return (

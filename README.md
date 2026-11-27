@@ -68,6 +68,8 @@ Kilde: e-billett (KLM, utstedt 27. nov 2026 med SAS-bonuspoeng; skatter 1 232 kr
 - Vietnam → Shanghai, 12. feb. Må lande kvelden før, siden KL 896 går 11:10.
 - Hotell i Vietnam og i Shanghai (12. feb), samt resten av ruten i Vietnam.
 
+**Mellomlandinger:** Amsterdam 30. jan (1t 25m) og 13. feb (2t 30m) er på samme billett og trenger ingen overnatting. Beijing 31. jan trenger ingen overnatting, men velg fly videre etter ca. 13:30 (separate billetter). Shanghai 12. feb **krever** overnatting nær Pudong, siden KL 896 går 11:10.
+
 Plassholderne i appen er Ho Chi Minh City (31. jan – 12. feb, 12 netter) og Shanghai (12.–13. feb, 1 natt). Tet (vietnamesisk nyttår) er 6. feb 2027, med høysesong og stengte steder.
 
 ---
