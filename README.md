@@ -117,7 +117,7 @@ Automatisk publisering ved push til `main`: `npm ci → npm run build → deploy
 min-ferie/
 ├── .github/workflows/deploy.yml   # GitHub Actions → Pages
 ├── public/                        # Statiske filer
-├── scripts/                       # Playwright-tester, WCAG-revisjon
+├── scripts/                       # Playwright-tester og WCAG-revisjon (axe-core)
 ├── src/
 │   ├── turer/                     # Én fil per tur — det er her turdata bor
 │   │   ├── types.ts               # Tur, KartData, ReiseEvent, FlygLeg m.fl.
@@ -181,10 +181,12 @@ Typografi: overskrifter i DM Sans (600/700), brødtekst i Inter (400/500), tall 
 
 Målet er WCAG 2.1 AA, verifisert med [axe-core](https://github.com/dequelabs/axe-core) via Playwright (`scripts/wcag_audit.py`). Bryteren er en `radiogroup`, og fanene bruker `tablist`/`tab`/`tabpanel`.
 
-Scriptene i `scripts/` krever en kjørende dev-server og Python med Playwright. Testene ble skrevet for Thailand, så åpne siden med `?tur=thailand`, ellers får de Vietnam som standard:
+Scriptene i `scripts/` krever en kjørende server (`npm run preview`, port 4173) og Python med Playwright. Testene ble skrevet for Thailand, så sett `min-ferie-tur` til `thailand` i localStorage eller åpne siden med `?tur=thailand`, ellers får de Vietnam som standard:
 
 ```bash
-python scripts/verify.py
+python scripts/wcag_audit.py      # tilgjengelighet
+python scripts/playwright_tests.py # innhold og interaksjon
+python scripts/verify_map.py       # kartet
 ```
 
 ---
