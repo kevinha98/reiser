@@ -140,6 +140,7 @@ min-ferie/
 │   │   └── DatoSimulator.tsx
 │   ├── data.ts                    # Thailand: destinasjoner, utgifter, huskeliste (+ delte typer)
 │   ├── App.tsx · main.tsx · index.css
+├── LEARNINGS.md                   # Hva som funker / ikke funker, rutiner og fallgruver
 ├── index.html · package.json · tailwind.config.js · vite.config.ts
 ```
 
