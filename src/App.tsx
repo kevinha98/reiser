@@ -10,10 +10,14 @@ import { Budsjett } from "./components/Budsjett"
 import { Huskeliste } from "./components/Huskeliste"
 import { NaKort } from "./components/NaKort"
 import { DatoSimulator } from "./components/DatoSimulator"
+import { TurVelger } from "./components/TurVelger"
 import { ReisefaseProvider } from "./context/Reisefase"
+import { TurProvider } from "./context/Tur"
 import { useReisefase } from "./context/reisefase-context"
+import { useTur } from "./context/tur-context"
+import type { FaneId } from "./turer"
 
-type TabId = "forside" | "lounger" | "budsjett" | "huskeliste"
+type TabId = FaneId
 
 const TABS: { id: TabId; label: string; Icon: typeof Map }[] = [
   { id: "forside", label: "Forside", Icon: Map },
@@ -24,11 +28,16 @@ const TABS: { id: TabId; label: string; Icon: typeof Map }[] = [
 
 function AppInnhold() {
   const { fase } = useReisefase()
-  const [tab, setTab] = useState<TabId>(() => (fase === "etter" ? "budsjett" : "forside"))
+  const { tur } = useTur()
+  const [valgtTab, setTab] = useState<TabId>(() => (fase === "etter" ? "budsjett" : "forside"))
+  // Fanen som ikke finnes på den valgte turen (f.eks. Lounger på Vietnam) → forsiden
+  const tab: TabId = tur.faner.includes(valgtTab) ? valgtTab : "forside"
+  const synligeFaner = TABS.filter((t) => tur.faner.includes(t.id))
 
   return (
     <div className="min-h-dvh" style={{ background: "#080b10" }}>
       <div className="relative z-10">
+        <TurVelger />
         <Header />
 
         {/* Sticky tab bar */}
@@ -46,7 +55,7 @@ function AppInnhold() {
             aria-label="Seksjoner"
             className="max-w-5xl mx-auto flex gap-1 px-4 py-2 overflow-x-auto scrollbar-hidden"
           >
-            {TABS.map(({ id, label, Icon }) => {
+            {synligeFaner.map(({ id, label, Icon }) => {
               const active = tab === id
               return (
                 <motion.button
@@ -88,7 +97,7 @@ function AppInnhold() {
         <main>
           <AnimatePresence mode="wait">
             <motion.div
-              key={tab}
+              key={`${tur.id}-${tab}`}
               id={`panel-${tab}`}
               role="tabpanel"
               aria-labelledby={`tab-${tab}`}
@@ -101,7 +110,7 @@ function AppInnhold() {
                 <>
                   <NaKort onNaviger={setTab} />
                   <Destinasjoner />
-                  <KartSeksjon />
+                  <KartSeksjon key={tur.id} />
                   <Tidslinje />
                 </>
               )}
@@ -113,7 +122,7 @@ function AppInnhold() {
         </main>
 
         <footer className="pb-16 text-center">
-          <p className="text-slate-500 text-xs">Thailand · 2026</p>
+          <p className="text-slate-500 text-xs">{tur.footer}</p>
         </footer>
       </div>
 
@@ -124,8 +133,10 @@ function AppInnhold() {
 
 export default function App() {
   return (
-    <ReisefaseProvider>
-      <AppInnhold />
-    </ReisefaseProvider>
+    <TurProvider>
+      <ReisefaseProvider>
+        <AppInnhold />
+      </ReisefaseProvider>
+    </TurProvider>
   )
 }

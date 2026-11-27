@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Plane, Hotel, TrendingUp, CheckCircle, Clock, AlertCircle } from 'lucide-react'
-import { UTGIFTER } from '../data'
+import { useTur } from '../context/tur-context'
 
 function formatNOK(verdi: number | null): string {
   if (verdi === null) return '—'
@@ -12,6 +12,8 @@ function formatNOK(verdi: number | null): string {
 }
 
 export function Budsjett() {
+  const { tur } = useTur()
+  const UTGIFTER = tur.utgifter
   const transport = UTGIFTER.filter((u) => u.kategori === 'transport')
   const overnatting = UTGIFTER.filter((u) => u.kategori === 'overnatting')
 
@@ -34,7 +36,7 @@ export function Budsjett() {
           style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600 }}>
           Budsjett
         </h2>
-        <p className="text-slate-400 text-sm">Registrerte utgifter pr. 14. april 2026 (for 2026-turen)</p>
+        <p className="text-slate-400 text-sm">{tur.budsjettNotat}</p>
       </motion.div>
 
       {/* Summary cards */}
@@ -71,7 +73,7 @@ export function Budsjett() {
       </div>
 
       {/* Bar chart visualization */}
-      <motion.div
+      {overnatting.length > 0 && (<motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -101,7 +103,7 @@ export function Budsjett() {
             )
           })}
         </div>
-      </motion.div>
+      </motion.div>)}
 
       {/* Full breakdown table */}
       <motion.div

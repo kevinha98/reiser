@@ -2,16 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FlaskConical, X } from 'lucide-react'
 import { useReisefase } from '../context/reisefase-context'
-
-const HURTIGVALG: { etikett: string; dato: string | null }[] = [
-  { etikett: 'Nå (ekte)', dato: null },
-  { etikett: 'Før (2. aug)', dato: '2026-08-02' },
-  { etikett: 'Avreise (11. aug)', dato: '2026-08-11' },
-  { etikett: 'Koh Samui (18. aug)', dato: '2026-08-18' },
-  { etikett: 'Phuket (25. aug)', dato: '2026-08-25' },
-  { etikett: 'Siste dag (1. sep)', dato: '2026-09-01' },
-  { etikett: 'Hjemme (3. sep)', dato: '2026-09-03' },
-]
+import { useTur } from '../context/tur-context'
 
 function synligVedStart(): boolean {
   try {
@@ -26,6 +17,8 @@ function synligVedStart(): boolean {
 
 export function DatoSimulator() {
   const { simDato, settSimDato, fase, dagNr, totalDager } = useReisefase()
+  const { tur } = useTur()
+  const HURTIGVALG = tur.simulatorValg
   const [åpen, setÅpen] = useState(false)
   const [vis] = useState(synligVedStart)
 

@@ -1,154 +1,10 @@
 ﻿import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, AlertTriangle } from "lucide-react"
 import { Flagg, Flyselskap } from "./Merker"
 import { landForIata } from "../lib/land"
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-interface Besok {
-  datoFra: string
-  datoTil: string
-  netter: number
-  hotell: string
-  hotellUrl: string
-  ankomst: string
-  avgang: string
-}
-
-interface RuteStop {
-  id: string
-  navn: string
-  periodeKort: string
-  cx: number
-  cy: number
-  farge: string
-  labelSide: "right" | "left"
-  iata: string
-  flyplass: string
-  besok: Besok[]
-  beskrivelse: string
-}
-
-interface FlygLeg {
-  iata: string
-  by: string
-  ankomst?: string
-  avgang?: string
-  fly?: string
-  flyselskap?: string
-  klasse?: string
-  opphold?: string
-  seter?: string
-  info?: string           // nøytral info-merkelapp (f.eks. langdistanse)
-}
-
-// ─── Data ─────────────────────────────────────────────────────────────────────
-
-const STOPP: RuteStop[] = [
-  {
-    id: "bkk",
-    navn: "Bangkok",
-    periodeKort: "12–15 & 29 aug",
-    cx: 430,
-    cy: 155,
-    farge: "#f59e0b",
-    labelSide: "right",
-    iata: "BKK",
-    flyplass: "Suvarnabhumi Airport",
-    besok: [
-      {
-        datoFra: "12. aug",
-        datoTil: "15. aug",
-        netter: 3,
-        hotell: "Hope Land Hotel Sukhumvit 8",
-        hotellUrl: "https://www.agoda.com/hope-land-hotel-sukhumvit-8/hotel/bangkok-th.html",
-        ankomst: "KL 0843 · AMS → BKK · kl. 09:30 · Sete 2D & 2F",
-        avgang: "PG 145 · BKK → USM · 15. aug kl. 13:40",
-      },
-      {
-        datoFra: "29. aug",
-        datoTil: "1. sep",
-        netter: 3,
-        hotell: "Mandarin Hotel Centre Point",
-        hotellUrl: "https://www.agoda.com/mandarin-hotel-managed-by-centre-point/hotel/bangkok-th.html",
-        ankomst: "PG 276 · HKT → BKK · 29. aug kl. 14:30",
-        avgang: "KL 0844 · BKK → AMS · kl. 12:05",
-      },
-    ],
-    beskrivelse: "Pulserende storby — streetfood, templer og Sukhumvit-kveldsliv",
-  },
-  {
-    id: "samui",
-    navn: "Koh Samui",
-    periodeKort: "15–22 aug",
-    cx: 510,
-    cy: 295,
-    farge: "#38bdf8",
-    labelSide: "right",
-    iata: "USM",
-    flyplass: "Koh Samui Airport",
-    besok: [
-      {
-        datoFra: "15. aug",
-        datoTil: "22. aug",
-        netter: 7,
-        hotell: "Lamai Coconut Beach Resort",
-        hotellUrl: "https://www.agoda.com/lamai-coconut-beach-resort/hotel/koh-samui-th.html",
-        ankomst: "PG 145 · BKK → USM · 15. aug kl. 14:45",
-        avgang: "PG 405 · USM → HKT · 22. aug kl. 12:50 (forsinket)",
-      },
-    ],
-    beskrivelse: "Tropisk paradisøy — hvite strender, turkist hav og snorkling",
-  },
-  {
-    id: "phuket",
-    navn: "Phuket",
-    periodeKort: "22–29 aug",
-    cx: 340,
-    cy: 375,
-    farge: "#34d399",
-    labelSide: "left",
-    iata: "HKT",
-    flyplass: "Phuket International Airport",
-    besok: [
-      {
-        datoFra: "22. aug",
-        datoTil: "29. aug",
-        netter: 7,
-        hotell: "Chanalai Flora Resort, Kata Beach",
-        hotellUrl: "https://www.agoda.com/chanalai-flora-resort/hotel/phuket-th.html",
-        ankomst: "PG 405 · USM → HKT · 22. aug kl. 13:40 (forsinket)",
-        avgang: "PG 276 · HKT → BKK · 29. aug kl. 12:55",
-      },
-    ],
-    beskrivelse: "Kata Beach, snorkling og magiske solnedganger 🌅",
-  },
-]
-
-const THAILAND_PATH =
-  "M 400,22 C 430,28 455,48 468,78 C 480,108 478,138 472,165 C 466,192 455,210 452,235 C 449,260 455,282 460,305 C 465,328 468,348 462,368 C 456,388 442,402 428,412 C 414,422 400,428 386,436 C 372,444 358,448 344,440 C 330,432 320,416 314,398 C 308,380 308,360 302,342 C 296,324 284,310 275,296 C 266,282 260,268 258,252 C 256,236 258,220 256,204 C 254,188 248,174 246,158 C 244,142 248,128 256,116 C 264,104 276,98 286,88 C 296,78 300,64 308,52 C 316,40 326,30 338,25 C 350,20 370,18 400,22 Z"
-
-const RUTE_PATH = "M 430,155 C 450,200 500,240 510,295 C 510,295 460,330 340,375"
-const RETUR_PATH = "M 340,375 Q 320,260 430,155"
-const EUROPA_PATH = "M 22,12 L 44,26 L 34,48"
-const FLY_PATH = "M 34,48 Q 200,-5 430,155"
-
-// ─── International itinerary ──────────────────────────────────────────────────
-
-const UTREISE: FlygLeg[] = [
-  { iata: "BGO", by: "Bergen", avgang: "05:50", fly: "SK 2861", flyselskap: "SAS", klasse: "Economy" },
-  { iata: "CPH", by: "Copenhagen", ankomst: "07:15", avgang: "11:30", fly: "KL 1270", flyselskap: "KLM", klasse: "Business", opphold: "4t 15m" },
-  { iata: "AMS", by: "Amsterdam", ankomst: "12:55", avgang: "17:15", fly: "KL 0843", flyselskap: "KLM", klasse: "Business", opphold: "4t 20m", seter: "2D, 2F", info: "Langdistanse til BKK" },
-  { iata: "BKK", by: "Bangkok", ankomst: "09:30 (+1)" },
-]
-
-const HJEMREISE: FlygLeg[] = [
-  { iata: "BKK", by: "Bangkok", avgang: "12:05", fly: "KL 0844", flyselskap: "KLM", klasse: "Flex" },
-  { iata: "AMS", by: "Amsterdam", ankomst: "19:10", avgang: "21:05", fly: "KL 1279", flyselskap: "KLM", klasse: "Flex", opphold: "1t 55m" },
-  { iata: "CPH", by: "Copenhagen", ankomst: "22:30", avgang: "08:15 (+1)", fly: "SK 2862", flyselskap: "SAS", klasse: "Business Flex", opphold: "neste dag" },
-  { iata: "BGO", by: "Bergen", ankomst: "09:40" },
-]
+import { useTur } from "../context/tur-context"
+import type { FlygLeg } from "../turer/types"
 
 // ─── FlygKort sub-component ───────────────────────────────────────────────────
 
@@ -274,6 +130,9 @@ function FlygKort({
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export function KartSeksjon() {
+  const { tur } = useTur()
+  const kart = tur.kart
+  const STOPP = kart.stopp
   const [aktivStopp, setAktivStopp] = useState<string | null>(null)
   const valgtStopp = STOPP.find((s) => s.id === aktivStopp) ?? null
 
@@ -303,7 +162,7 @@ export function KartSeksjon() {
             className="text-white text-3xl"
             style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600 }}
           >
-            Gjennom Thailand
+            {kart.heading}
           </h2>
           <p
             className="text-slate-600 text-xs mt-3"
@@ -327,7 +186,7 @@ export function KartSeksjon() {
             xmlns="http://www.w3.org/2000/svg"
             className="w-full"
             style={{ display: "block" }}
-            aria-label="Interaktivt kart over Thailand-reiserute"
+            aria-label={kart.ariaLabel}
           >
             <defs>
               <pattern id="grid-dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -358,44 +217,41 @@ export function KartSeksjon() {
             <rect width="700" height="500" fill="url(#depth)" />
 
             <path
-              d={THAILAND_PATH}
+              d={kart.landPath}
               fill="rgba(100,116,139,0.05)"
               stroke="rgba(100,116,139,0.12)"
               strokeWidth="1"
             />
 
-            <text x="590" y="320" fill="rgba(56,189,248,0.18)" fontSize="9" fontFamily="DM Sans, sans-serif" textAnchor="middle">
-              Gulf of Thailand
-            </text>
-            <text x="220" y="400" fill="rgba(56,189,248,0.15)" fontSize="9" fontFamily="DM Sans, sans-serif" textAnchor="middle">
-              Andaman Sea
-            </text>
+            {kart.hav.map((h) => (
+              <text key={h.tekst} x={h.x} y={h.y} fill="rgba(56,189,248,0.17)" fontSize="9" fontFamily="DM Sans, sans-serif" textAnchor="middle">
+                {h.tekst}
+              </text>
+            ))}
 
-            {/* European departure chain: BGO -> CPH -> AMS */}
+            {/* European departure chain */}
             <g opacity="1">
-              {/* BGO */}
-              <circle cx="22" cy="12" r="3" fill="rgba(148,163,184,0.45)" />
-              <text x="30" y="10" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="DM Sans, sans-serif" fontWeight="500">
-                BGO
-              </text>
-              {/* CPH */}
-              <circle cx="44" cy="26" r="3" fill="rgba(148,163,184,0.45)" />
-              <text x="52" y="24" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="DM Sans, sans-serif" fontWeight="500">
-                CPH
-              </text>
-              {/* AMS */}
-              <circle cx="34" cy="48" r="3" fill="rgba(148,163,184,0.45)" />
-              <text x="42" y="52" fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="DM Sans, sans-serif" fontWeight="500">
-                AMS
-              </text>
-              <text x="42" y="62" fill="rgba(100,116,139,0.55)" fontSize="8" fontFamily="DM Sans, sans-serif">
-                11. aug · KL 0843
-              </text>
+              {kart.europa.map((pkt, i) => {
+                const siste = i === kart.europa.length - 1
+                return (
+                  <g key={pkt.iata}>
+                    <circle cx={pkt.cx} cy={pkt.cy} r="3" fill="rgba(148,163,184,0.45)" />
+                    <text x={pkt.cx + (pkt.labelDx ?? 8)} y={pkt.cy + (pkt.labelDy ?? 0)} fill="rgba(148,163,184,0.65)" fontSize="9" fontFamily="DM Sans, sans-serif" fontWeight="500">
+                      {pkt.iata}
+                    </text>
+                    {siste && (
+                      <text x={pkt.cx + 8} y={pkt.cy + 14} fill="rgba(100,116,139,0.55)" fontSize="8" fontFamily="DM Sans, sans-serif">
+                        {kart.europaEtikett}
+                      </text>
+                    )}
+                  </g>
+                )
+              })}
             </g>
 
             {/* European hops BGO -> CPH -> AMS */}
             <motion.path
-              d={EUROPA_PATH}
+              d={kart.europaPath}
               fill="none"
               stroke="rgba(148,163,184,0.4)"
               strokeWidth="1.25"
@@ -407,7 +263,7 @@ export function KartSeksjon() {
 
             {/* Flight arc AMS -> Bangkok */}
             <motion.path
-              d={FLY_PATH}
+              d={kart.flyPath}
               fill="none"
               stroke="rgba(245,158,11,0.5)"
               strokeWidth="1.5"
@@ -417,8 +273,8 @@ export function KartSeksjon() {
               transition={{ duration: 2.0, delay: 0.9, ease: "easeInOut" }}
             />
             <motion.text
-              x="195"
-              y="52"
+              x={kart.flyEtikett.x}
+              y={kart.flyEtikett.y}
               fontSize="13"
               textAnchor="middle"
               initial={{ opacity: 0 }}
@@ -428,21 +284,50 @@ export function KartSeksjon() {
               ✈
             </motion.text>
 
-            {/* Island-hop route */}
-            <motion.path
-              d={RUTE_PATH}
-              fill="none"
-              stroke="rgba(200,210,220,0.30)"
-              strokeWidth="1.5"
-              strokeDasharray="5 4"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 2.0, delay: 0.9, ease: "easeInOut" }}
-            />
+            {/* Rute mellom stoppene i landet (bestilt) */}
+            {kart.rutePath && (
+              <motion.path
+                d={kart.rutePath}
+                fill="none"
+                stroke="rgba(200,210,220,0.30)"
+                strokeWidth="1.5"
+                strokeDasharray="5 4"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 2.0, delay: 0.9, ease: "easeInOut" }}
+              />
+            )}
+
+            {/* Ruter som ikke er bestilt ennå */}
+            {kart.manglePaths?.map((d) => (
+              <motion.path
+                key={d}
+                d={d}
+                fill="none"
+                stroke="rgba(244,114,182,0.5)"
+                strokeWidth="1.25"
+                strokeDasharray="2 5"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 2.0, delay: 1.2, ease: "easeInOut" }}
+              />
+            ))}
+            {kart.mangleEtikett && (
+              <text
+                x={kart.mangleEtikett.x}
+                y={kart.mangleEtikett.y}
+                fontSize="8"
+                fill="rgba(244,114,182,0.7)"
+                fontFamily="DM Sans, sans-serif"
+                textAnchor="middle"
+              >
+                {kart.mangleEtikett.tekst}
+              </text>
+            )}
 
             {/* Return leg */}
             <motion.path
-              d={RETUR_PATH}
+              d={kart.returPath}
               fill="none"
               stroke="rgba(245,158,11,0.22)"
               strokeWidth="1"
@@ -452,8 +337,8 @@ export function KartSeksjon() {
               transition={{ duration: 1.5, delay: 2.5, ease: "easeInOut" }}
             />
             <motion.text
-              x="358"
-              y="262"
+              x={kart.returEtikett.x}
+              y={kart.returEtikett.y}
               fontSize="8"
               fill="rgba(245,158,11,0.45)"
               fontFamily="DM Sans, sans-serif"
@@ -462,7 +347,7 @@ export function KartSeksjon() {
               animate={{ opacity: 1 }}
               transition={{ delay: 3.8, duration: 0.4 }}
             >
-              retur 29. aug
+              {kart.returEtikett.tekst}
             </motion.text>
 
             {/* Interactive destination stops */}
@@ -620,18 +505,22 @@ export function KartSeksjon() {
                             color: valgtStopp.farge,
                           }}
                         >
-                          {b.netter}n
+                          {b.netter > 0 ? `${b.netter}n` : "transitt"}
                         </span>
                       </div>
-                      <a
-                        href={b.hotellUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-slate-300 text-xs mb-3 block hover:text-white"
-                        style={{ transition: 'color 120ms ease-out' }}
-                      >
-                        Hotell: {b.hotell}
-                      </a>
+                      {b.hotellUrl ? (
+                        <a
+                          href={b.hotellUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-slate-300 text-xs mb-3 block hover:text-white"
+                          style={{ transition: 'color 120ms ease-out' }}
+                        >
+                          Hotell: {b.hotell}
+                        </a>
+                      ) : (
+                        <p className="text-slate-300 text-xs mb-3">Hotell: {b.hotell}</p>
+                      )}
                       <div
                         className="space-y-1 pt-2 border-t"
                         style={{ borderColor: "rgba(255,255,255,0.05)" }}
@@ -682,7 +571,7 @@ export function KartSeksjon() {
                 className="text-slate-600 text-xs"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                Business Class (KL 0843 / KL 0844)
+                {kart.legende}
               </span>
             </div>
           </div>
@@ -697,13 +586,46 @@ export function KartSeksjon() {
           className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <FlygKort
-            tittel="Utreise · Tirsdag 11. aug"
-            ben={UTREISE}
-            startLukket
-            sammendrag="BGO → CPH → AMS → BKK · fullført"
+            tittel={kart.utreiseTittel}
+            ben={kart.utreise}
+            startLukket={kart.utreiseLukket}
+            sammendrag={kart.utreiseSammendrag}
           />
-          <FlygKort tittel="Hjemreise · 1–2. sep" ben={HJEMREISE} />
+          <FlygKort tittel={kart.hjemreiseTittel} ben={kart.hjemreise} />
         </motion.div>
+
+        {/* Flyvninger som ikke er bestilt ennå */}
+        {kart.mangler && kart.mangler.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ type: "spring", duration: 0.45, bounce: 0, delay: 0.1 }}
+            className="mt-4 rounded-2xl p-5"
+            style={{
+              background: "rgba(244,114,182,0.06)",
+              border: "1px solid rgba(244,114,182,0.30)",
+              fontFamily: "'DM Sans', sans-serif",
+            }}
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <AlertTriangle size={13} style={{ color: "#f472b6" }} strokeWidth={2} />
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: "#f9a8d4" }}>
+                Mangler — ikke bestilt ennå
+              </p>
+            </div>
+            <ul className="space-y-2">
+              {kart.mangler.map((m) => (
+                <li key={`${m.fra}-${m.til}`} className="text-sm">
+                  <span className="text-white font-medium">
+                    {m.fra} → {m.til}
+                  </span>
+                  <span className="text-slate-400"> · {m.dato} · {m.merknad}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
 
       </div>
     </section>

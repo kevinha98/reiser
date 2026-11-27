@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion'
 import { NotebookPen } from 'lucide-react'
-import { HUSKELISTE } from '../data'
+import { useTur } from '../context/tur-context'
 import type { HuskelisteElement } from '../data'
 
 const REKKEFØLGE = ['Transport', 'Overnatting', 'Dokumenter', 'Helse', 'Pakking', 'Annet']
 
 export function Huskeliste() {
+  const { tur } = useTur()
   const grupper: Record<string, HuskelisteElement[]> = {}
-  HUSKELISTE.forEach((el) => {
+  tur.huskeliste.forEach((el) => {
     if (!grupper[el.kategori]) grupper[el.kategori] = []
     grupper[el.kategori].push(el)
   })

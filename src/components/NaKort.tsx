@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Plane, MapPin, Hotel, Wallet, ListChecks, Armchair, Sparkles, ArrowRight } from 'lucide-react'
 import { useReisefase } from '../context/reisefase-context'
 import { kortDato } from '../lib/reisefase'
-import { REISEDATOER } from '../data'
+import { useTur } from '../context/tur-context'
 import type { LucideIcon } from 'lucide-react'
 
 type Fane = 'forside' | 'lounger' | 'budsjett' | 'huskeliste'
@@ -39,6 +39,8 @@ function Chip({ h, onNaviger }: { h: Handling; onNaviger: (f: Fane) => void }) {
 
 export function NaKort({ onNaviger }: { onNaviger: (f: Fane) => void }) {
   const { fase, dagNr, totalDager, dagerTil, gjeldende, neste } = useReisefase()
+  const { tur } = useTur()
+  const REISEDATOER = tur.reisedatoer
 
   let eyebrow: string
   let tittel: string
@@ -129,7 +131,7 @@ export function NaKort({ onNaviger }: { onNaviger: (f: Fane) => void }) {
             )}
 
             <div className="flex flex-wrap gap-2 mt-4">
-              {handlinger.map((h) => (
+              {handlinger.filter((h) => tur.faner.includes(h.fane)).map((h) => (
                 <Chip key={h.etikett} h={h} onNaviger={onNaviger} />
               ))}
             </div>

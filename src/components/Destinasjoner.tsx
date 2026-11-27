@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
-import { DESTINASJONER } from '../data'
+import { useTur } from '../context/tur-context'
 import { DestinasjonKort } from './DestinasjonKort'
 
 export function Destinasjoner() {
+  const { tur } = useTur()
   return (
     <section className="px-4 mb-16 max-w-5xl mx-auto">
       <motion.div
@@ -16,11 +17,11 @@ export function Destinasjoner() {
           style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 600 }}>
           Destinasjoner
         </h2>
-        <p className="text-slate-400 text-sm">4 steder · 20 netter totalt</p>
+        <p className="text-slate-400 text-sm">{tur.destinasjonerUndertittel}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {DESTINASJONER.map((dest, i) => (
+        {tur.destinasjoner.map((dest, i) => (
           <DestinasjonKort key={dest.id} destinasjon={dest} indeks={i} />
         ))}
       </div>

@@ -1,17 +1,17 @@
-import { REISEDATOER, DESTINASJONER } from '../data'
 import type { Destinasjon } from '../data'
+import type { Tur } from '../turer'
 
 export type Fase = 'før' | 'under' | 'etter'
 
 export interface Reisefase {
   fase: Fase
   nå: Date
-  dagNr: number            // 1 = avreisedag (11. aug). <=0 før avreise
-  totalDager: number       // avreise → siste dag i Thailand, inklusive
+  dagNr: number            // 1 = avreisedag. <=0 før avreise
+  totalDager: number       // avreise → siste reisedag, inklusive
   dagerTil: number         // hele døgn igjen til avgangen (samme som nedtellingens dager-tall)
   gjeldende?: Destinasjon   // destinasjonen man er på akkurat nå
   neste?: Destinasjon       // neste destinasjon som ikke har startet ennå
-  gjeldendeIndex: number    // indeks i DESTINASJONER, -1 hvis ingen
+  gjeldendeIndex: number    // indeks i turens destinasjoner, -1 hvis ingen
 }
 
 const MS_PER_DAG = 86_400_000
@@ -21,10 +21,11 @@ function tilMidnatt(d: Date): Date {
 }
 
 /** Beregner hvor i reisen man er ut fra en gitt "nå"-dato. */
-export function beregnReisefase(nå: Date): Reisefase {
+export function beregnReisefase(nå: Date, tur: Tur): Reisefase {
+  const { reisedatoer: REISEDATOER, destinasjoner: DESTINASJONER } = tur
   // Dato-strenger uten klokkeslett tolkes som UTC av JS — legg til T00:00:00 så de blir lokale.
   const avreise = tilMidnatt(new Date(`${REISEDATOER.avreiseDato}T00:00:00`))
-  const sisteDag = tilMidnatt(new Date(`${REISEDATOER.hjemkomstDato}T00:00:00`)) // 1. sep — siste dag i Thailand
+  const sisteDag = tilMidnatt(new Date(`${REISEDATOER.hjemkomstDato}T00:00:00`)) // siste reisedag
   const iDag = tilMidnatt(nå)
   const avreiseTidspunkt = new Date(REISEDATOER.avreiseTidspunkt) // datetime uten Z = lokal tid
 

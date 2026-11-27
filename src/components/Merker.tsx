@@ -41,6 +41,28 @@ const FLAGG: Record<LandKode, FlaggDef> = {
       </>
     ),
   },
+  cn: {
+    vb: [30, 20],
+    innhold: (
+      <>
+        <rect width="30" height="20" fill="#DE2910" />
+        <polygon points={stjerne(5, 5, 3)} fill="#FFDE00" />
+        <polygon points={stjerne(10, 2, 1)} fill="#FFDE00" />
+        <polygon points={stjerne(12, 4, 1)} fill="#FFDE00" />
+        <polygon points={stjerne(12, 7, 1)} fill="#FFDE00" />
+        <polygon points={stjerne(10, 9, 1)} fill="#FFDE00" />
+      </>
+    ),
+  },
+  vn: {
+    vb: [30, 20],
+    innhold: (
+      <>
+        <rect width="30" height="20" fill="#DA251D" />
+        <polygon points={stjerne(15, 10.5, 6)} fill="#FFFF00" />
+      </>
+    ),
+  },
   th: {
     vb: [9, 6],
     innhold: (
@@ -51,6 +73,15 @@ const FLAGG: Record<LandKode, FlaggDef> = {
       </>
     ),
   },
+}
+
+// Femkantet stjerne (ytre radius r) rundt (cx, cy), spiss opp.
+function stjerne(cx: number, cy: number, r: number): string {
+  return Array.from({ length: 10 }, (_, i) => {
+    const vinkel = -Math.PI / 2 + (i * Math.PI) / 5
+    const rad = i % 2 === 0 ? r : r * 0.382
+    return `${(cx + rad * Math.cos(vinkel)).toFixed(2)},${(cy + rad * Math.sin(vinkel)).toFixed(2)}`
+  }).join(' ')
 }
 
 export function Flagg({ land, hoyde = 13 }: { land: LandKode; hoyde?: number }) {

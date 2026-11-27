@@ -2,6 +2,7 @@ import { useEffect, useReducer, useState } from 'react'
 import type { ReactNode } from 'react'
 import { beregnReisefase } from '../lib/reisefase'
 import { ReisefaseContext } from './reisefase-context'
+import { useTur } from './tur-context'
 
 const SIM_KEY = 'min-ferie-simdato'
 
@@ -20,6 +21,7 @@ function lesInitSim(): string | null {
 }
 
 export function ReisefaseProvider({ children }: { children: ReactNode }) {
+  const { tur } = useTur()
   const [simDato, setSim] = useState<string | null>(lesInitSim)
   const [, tikk] = useReducer((x: number) => x + 1, 0)
 
@@ -41,7 +43,7 @@ export function ReisefaseProvider({ children }: { children: ReactNode }) {
   }
 
   const nå = simDato ? new Date(`${simDato}T09:00:00`) : new Date()
-  const fase = beregnReisefase(nå)
+  const fase = beregnReisefase(nå, tur)
 
   return (
     <ReisefaseContext.Provider value={{ ...fase, simDato, settSimDato }}>

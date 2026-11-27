@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { CalendarDays, Star, MapPin, Home } from 'lucide-react'
-import { REISEDATOER } from '../data'
 import { useReisefase } from '../context/reisefase-context'
+import { useTur } from '../context/tur-context'
 
 function beregnNedtelling(målDato: string, nå: Date) {
   const mål = new Date(målDato)
@@ -50,7 +50,8 @@ function NedtellingEnhet({ verdi, etikett, forsinkelse }: NedtellingEnhetProps) 
 
 export function Header() {
   const { nå, fase, dagNr, totalDager, gjeldende } = useReisefase()
-  const nedtelling = beregnNedtelling(REISEDATOER.avreiseTidspunkt, nå)
+  const { tur } = useTur()
+  const nedtelling = beregnNedtelling(tur.reisedatoer.avreiseTidspunkt, nå)
 
   return (
     <header className="relative overflow-hidden pt-20 pb-14 px-4">
@@ -64,11 +65,11 @@ export function Header() {
         >
           <div className="inline-flex items-center gap-1.5 border border-white/15 rounded-full px-3.5 py-1.5">
             <CalendarDays size={12} className="text-slate-300" strokeWidth={1.75} />
-            <span className="text-xs text-slate-200 tracking-wide">11. aug – 2. sep</span>
+            <span className="text-xs text-slate-200 tracking-wide">{tur.datoBadge}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 border border-amber-400/40 rounded-full px-3.5 py-1.5 bg-amber-500/10">
             <Star size={12} className="text-amber-300" fill="currentColor" />
-            <span className="text-xs text-amber-200 tracking-wide font-medium">Business Class</span>
+            <span className="text-xs text-amber-200 tracking-wide font-medium">{tur.badge}</span>
           </div>
         </motion.div>
 
@@ -80,7 +81,7 @@ export function Header() {
           className="font-display text-5xl sm:text-6xl text-white mb-4 leading-tight tracking-tight"
           style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700 }}
         >
-          Thailand 2026
+          {tur.tittel}
         </motion.h1>
 
         <motion.p
@@ -89,7 +90,7 @@ export function Header() {
           transition={{ duration: 0.4, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
           className="text-slate-300 text-sm sm:text-base mb-12 max-w-xl mx-auto leading-relaxed"
         >
-          {REISEDATOER.reiselinje} · {REISEDATOER.totaltNetter} netter
+          {tur.reisedatoer.reiselinje} · {tur.reisedatoer.totaltNetter} netter
         </motion.p>
 
         {/* Countdown (før) · Dag X (under) · Vel hjemme (etter) */}
