@@ -40,3 +40,10 @@ Ingen bestillingsreferanser, saldoer eller andre personlige detaljer her — rep
 - Ingen «Co-Authored-By»-linjer i commit-meldinger i dette repoet.
 - `<title>` settes per tur i `App.tsx` (`document.title`); `index.html` har nøytral tittel.
 - Når Vietnam-flyene og hotellene bookes: oppdater `vietnam.ts` (`MANGLER_VN`, `manglePaths`, hotell, `UTGIFTER_VN`, `HUSKELISTE_VN`).
+
+## 2026-11-30 — Vietnam-planen oppdatert fra regnearket
+
+- Mål: erstatte den gamle Vietnam-planen (kun to stopp) med den ferdige planen fra Hildes regneark.
+- Resultat: ny rute (Beijing, Vung Tau, Ho Chi Minh City, Long Hai, Ho Chi Minh City, Shanghai, Oslo), seks betalte hoteller, dag-for-dag-plan, utgifter, mangler og huskeliste. Arkivfanene i regnearket er ikke med.
+- Bestillingskoder ligger i en gitignored lokal fil og vises bare lokalt; det offentlige bygget ble sjekket uten dem.
+- Når fly og biler bookes: oppdater `MANGLER_VN`, `manglePaths`, `UTGIFTER_VN` og `HUSKELISTE_VN` i `vietnam.ts`.

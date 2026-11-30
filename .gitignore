@@ -26,3 +26,6 @@ dist-ssr
 wcag-screenshots/
 scripts/debug_*.png
 scripts/debug_*.py
+
+# Private bestillingsreferanser (vises kun lokalt, aldri i offentlig repo)
+src/turer/*.privat.ts

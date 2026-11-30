@@ -5,6 +5,7 @@ import { Header } from "./components/Header"
 import { Destinasjoner } from "./components/Destinasjoner"
 import { KartSeksjon } from "./components/KartSeksjon"
 import { Tidslinje } from "./components/Tidslinje"
+import { Referanser } from "./components/Referanser"
 import { Lounger } from "./components/Lounger"
 import { Budsjett } from "./components/Budsjett"
 import { Huskeliste } from "./components/Huskeliste"
@@ -115,6 +116,7 @@ function AppInnhold() {
                   <Destinasjoner />
                   <KartSeksjon key={tur.id} />
                   <Tidslinje />
+                  <Referanser />
                 </>
               )}
               {tab === "lounger" && <Lounger />}

@@ -5,7 +5,7 @@ Et moderne reisedashboard for to turer, med bryter øverst på siden:
 | Tur | Periode | Rute |
 | --- | --- | --- |
 | **Thailand 2026** | 11. aug – 2. sep 2026 | BGO → CPH → AMS → Bangkok · Koh Samui · Phuket · Bangkok |
-| **Vietnam 2027** | 30. jan – 13. feb 2027 | OSL → AMS → Beijing · Ho Chi Minh City · Shanghai → AMS → OSL |
+| **Vietnam 2027** | 29. jan – 14. feb 2027 | BGO → OSL → AMS → Beijing · Vung Tau · Ho Chi Minh City · Long Hai · Ho Chi Minh City · Shanghai → AMS → OSL → BGO |
 
 Bygget med React 19, Framer Motion og Tailwind CSS. Gir en interaktiv oversikt over destinasjoner, animert rutekart, nedtelling, reiseplan, budsjett og huskeliste.
 
@@ -25,7 +25,7 @@ Bygget med React 19, Framer Motion og Tailwind CSS. Gir en interaktiv oversikt o
 
 | Funksjon | Beskrivelse |
 | --- | --- |
-| **Nedtelling** | Sanntids nedtelling til første avgang (Thailand: BGO 11. aug kl. 05:50 · Vietnam: OSL 30. jan kl. 12:35) |
+| **Nedtelling** | Sanntids nedtelling til første avgang (Thailand: BGO 11. aug kl. 05:50 · Vietnam: BGO 29. jan kl. 17:45) |
 | **Akkurat nå-kort** | Viser fase (før / under / etter), dag X av Y og neste stopp |
 | **Destinasjonskort** | 3D-tilt-kort per reisestopp |
 | **Rutekart** | Animert SVG-kart med klikkbare stopp, flyinfo og hotell |
@@ -197,3 +197,7 @@ python scripts/verify_map.py       # kartet
 Privat prosjekt — ikke lisensiert for offentlig bruk.
 
 *Bygget med React, Framer Motion og Tailwind CSS*
+
+## Bestillingsreferanser (Vietnam)
+
+Repoet er offentlig, så bestillingskoder (KLM-/Hotels.com-referanser) ligger **ikke** i koden. De står i `src/turer/vietnam.privat.ts` (gitignored, `*.privat.ts`) og vises i kortet «Bestillingsreferanser» nederst på forsiden bare når filen finnes lokalt. På GitHub Pages bygges siden uten filen, og kortet er skjult. Filen har formen `export const REFERANSER: Referanse[] = [{ etikett, kode }]`.

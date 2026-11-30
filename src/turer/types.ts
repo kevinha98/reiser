@@ -112,6 +112,12 @@ export interface KartData {
   mangler?: MangleLeg[]
 }
 
+/** Bestillingsreferanse. Leses kun fra en gitignored lokal fil — vises aldri i det offentlige bygget. */
+export interface Referanse {
+  etikett: string
+  kode: string
+}
+
 // ─── Hele turen ──────────────────────────────────────────────────────────────
 
 export interface Tur {
@@ -132,5 +138,7 @@ export interface Tur {
   budsjettNotat: string
   huskeliste: HuskelisteElement[]
   faner: FaneId[]
+  /** Bestillingsreferanser (kun lokalt). Tom/utelatt → kortet skjules. */
+  referanser?: Referanse[]
   simulatorValg: { etikett: string; dato: string | null }[]
 }
