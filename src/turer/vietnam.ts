@@ -253,6 +253,7 @@ const HUSKELISTE_VN: HuskelisteElement[] = [
   { id: 'vn-fly-bgo', tekst: 'BESTILL OSL → BGO søndag 14. feb (kun Hilde). Dato er fast, så billig å bestille tidlig', kategori: 'Bestill snarest' },
   { id: 'vn-hotell-oslo', tekst: 'Book hotell ved Oslo lufthavn 13.–14. feb med gratis avbestilling (landing 22:40, ute ca. 23:30). Hotell med shuttle eller gangavstand', kategori: 'Bestill snarest' },
   { id: 'vn-frister', tekst: 'Sjekk avbestillingsfrist og sett kalenderpåminnelse: ManXin (før 30. jan), Bay Hotel (før 21. jan), Vienna House (før 1. feb), River House (før 10. feb)', kategori: 'Bestill snarest' },
+  { id: 'vn-smoking', tekst: 'Smoking til bryllup i mai: velg skredder og bestill. Mon Amie (hentes 11. feb, tas med i bagasjen): ca. 1 800–5 600 kr, ingen avgift under 6 000 kr samlet verdigrense. Må bekrefte skriftlig at den blir ferdig før Tet 2. feb. VMan (sendes etter 12. feb): ca. 5 100–8 700 kr inkl. frakt, toll 10,7 %, MVA 25 % og Posten-gebyr. Ingen prøving i Saigon uansett, juster hos skredder i Bergen', kategori: 'Bestill snarest' },
 
   // Transport — bestill i tide
   { id: 'vn-bil-lh', tekst: 'Bil Ho Chi Minh City → Long Hai 6. feb (ca. 2 t, ca. 500–750 kr + Tet-tillegg 20–50 %). Bestill innen ca. 1. januar, eller spør Vienna House om transfer', kategori: 'Transport' },
